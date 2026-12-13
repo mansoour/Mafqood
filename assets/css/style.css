@@ -1624,3 +1624,122 @@ a {
 .mf-rounded {
     border-radius: 16px;
 }
+
+/* =========================
+   Inbox & Chat
+========================= */
+.mf-inbox-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--mf-border);
+    color: var(--mf-primary);
+    text-decoration: none;
+}
+
+.mf-inbox-row:last-child {
+    border-bottom: 0;
+}
+
+.mf-inbox-row:hover {
+    background: var(--mf-light);
+    color: var(--mf-primary);
+}
+
+.mf-inbox-row.unread {
+    background: #f0fbfd;
+}
+
+.mf-inbox-row.unread .mf-inbox-preview {
+    color: var(--mf-primary);
+    font-weight: 600;
+}
+
+.mf-inbox-preview {
+    color: var(--mf-muted);
+    font-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.min-w-0 {
+    min-width: 0;
+}
+
+.mf-chat-avatar {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--mf-secondary);
+    color: var(--mf-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.mf-chat-box {
+    height: 460px;
+    overflow-y: auto;
+    padding: 24px;
+    background: var(--mf-light);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mf-chat-msg {
+    max-width: 70%;
+    padding: 10px 14px;
+    border-radius: 16px;
+    word-wrap: break-word;
+}
+
+.mf-chat-msg.mine {
+    align-self: flex-end;
+    background: var(--mf-secondary);
+    color: var(--mf-white);
+    border-bottom-right-radius: 4px;
+}
+
+.mf-chat-msg.theirs {
+    align-self: flex-start;
+    background: var(--mf-white);
+    border: 1px solid var(--mf-border);
+    border-bottom-left-radius: 4px;
+}
+
+.mf-chat-time {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    opacity: 0.75;
+}
+
+.mf-chat-item-ref {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: inherit;
+    opacity: 0.9;
+    text-decoration: none;
+}
+
+.mf-chat-msg .mf-chat-item-ref:hover {
+    text-decoration: underline;
+}
+
+.mf-chat-form {
+    padding: 16px 20px;
+    border-top: 1px solid var(--mf-border);
+    background: var(--mf-white);
+}
+
+.mf-chat-form .mf-chat-item-ref {
+    color: var(--mf-muted);
+}

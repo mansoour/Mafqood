@@ -49,6 +49,10 @@ function sidebarActive($page)
             <i class="bi bi-gear"></i> Settings
         </a>
 
+        <a href="<?= $base_path; ?>inbox.php" class="mf-sidebar-link <?= in_array($current_page, ['inbox.php', 'chat.php']) ? 'active' : ''; ?>">
+            <i class="bi bi-chat-dots"></i> Messages
+        </a>
+
     <?php else: ?>
 
         <a href="<?= $base_path; ?>users/dashboard.php" class="mf-sidebar-link <?= sidebarActive('dashboard.php'); ?>">
@@ -73,6 +77,10 @@ function sidebarActive($page)
 
         <a href="<?= $base_path; ?>users/my-matched-items.php" class="mf-sidebar-link <?= sidebarActive('my-matched-items.php'); ?>">
             <i class="bi bi-diagram-3"></i> Matched Item
+        </a>
+
+        <a href="<?= $base_path; ?>inbox.php" class="mf-sidebar-link <?= in_array($current_page, ['inbox.php', 'chat.php']) ? 'active' : ''; ?>">
+            <i class="bi bi-chat-dots"></i> Messages
         </a>
 
     <?php endif; ?>

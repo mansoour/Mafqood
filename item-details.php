@@ -274,6 +274,12 @@ include "includes/header.php";
                         </a>
                     <?php endif; ?>
 
+                    <?php if (($_SESSION['user_id'] ?? 0) != $item['user_id']): ?>
+                        <a href="chat.php?user=<?= (int) $item['user_id']; ?>&item_type=<?= $type; ?>&item_id=<?= (int) $item[$id_field]; ?>" class="mf-btn-outline w-100 text-center d-block mt-3">
+                            <i class="bi bi-chat-dots me-1"></i> Contact Poster
+                        </a>
+                    <?php endif; ?>
+
                 </div>
             </div>
 

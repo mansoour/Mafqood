@@ -154,6 +154,15 @@ $items = $stmt->fetchAll();
                                         >
                                             View Details <i class="bi bi-arrow-right ms-1"></i>
                                         </a>
+
+                                        <?php if (!$is_logged_in || $item['user_id'] != $user_id): ?>
+                                            <a
+                                                href="chat.php?user=<?= (int) $item['user_id']; ?>&item_type=lost&item_id=<?= (int) $item['lost_id']; ?>"
+                                                class="mf-btn-outline w-100 text-center d-block mt-2"
+                                            >
+                                                <i class="bi bi-chat-dots me-1"></i> Contact Poster
+                                            </a>
+                                        <?php endif; ?>
                                     </div>
 
                                 </div>

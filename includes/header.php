@@ -30,6 +30,7 @@ if ($is_logged_in) {
 // جلب الإشعارات غير المقروءة
 $notifications = [];
 $unread_count = 0;
+$unread_messages = 0;
 
 if ($is_logged_in) {
     $stmt = $pdo->prepare("
@@ -57,6 +58,14 @@ if ($is_logged_in) {
     ");
     $count_stmt->execute([$user_id]);
     $unread_count = $count_stmt->fetchColumn();
+
+    $msg_count_stmt = $pdo->prepare("
+        SELECT COUNT(*)
+        FROM messages
+        WHERE receiver_id = ? AND is_read = 0
+    ");
+    $msg_count_stmt->execute([$user_id]);
+    $unread_messages = $msg_count_stmt->fetchColumn();
 }
 
 function activePage($page)
@@ -122,6 +131,16 @@ function activePage($page)
 </a>
 
                 <?php if ($is_logged_in): ?>
+
+                    <a href="<?= $base_path; ?>inbox.php" class="btn position-relative border-0 bg-transparent" title="Messages">
+                        <i class="bi bi-chat-dots fs-5 text-mf-primary"></i>
+
+                        <?php if ($unread_messages > 0): ?>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                <?= $unread_messages; ?>
+                            </span>
+                        <?php endif; ?>
+                    </a>
 
                     <div class="dropdown">
                         <button class="btn position-relative border-0 bg-transparent" type="button" data-bs-toggle="dropdown">
