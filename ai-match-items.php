@@ -32,9 +32,8 @@ function imageToGeminiPart($image_path)
     ];
 }
 
-function geminiCompareItems($lost_item, $found_item, $lost_image, $found_image)
+function geminiCompareItems($api_key, $lost_item, $found_item, $lost_image, $found_image)
 {
-    $api_key = GEMINI_API_KEY;
 
     $prompt = "
 Compare this lost item with this found item and decide if they are likely the same item.
@@ -211,6 +210,13 @@ function insertAiMatchIfValid($pdo, $lost_id, $found_id, $similarity_score, $mat
 }
 function aiMatchNewLostItem($pdo, $lost_id)
 {
+    // No Gemini key saved by the admin: skip AI matching
+    $api_key = get_setting($pdo, 'gemini_api_key');
+
+    if (empty($api_key)) {
+        return;
+    }
+
     $lost_stmt = $pdo->prepare("
         SELECT * 
         FROM lost_items 
@@ -240,7 +246,7 @@ function aiMatchNewLostItem($pdo, $lost_id)
     foreach ($found_items as $found_item) {
         $found_image = getPrimaryItemImage($pdo, 'Found', $found_item['found_id']);
 
-        $result = geminiCompareItems($lost_item, $found_item, $lost_image, $found_image);
+        $result = geminiCompareItems($api_key, $lost_item, $found_item, $lost_image, $found_image);
 
         if (!$result) {
             continue;
@@ -258,6 +264,13 @@ function aiMatchNewLostItem($pdo, $lost_id)
 
 function aiMatchNewFoundItem($pdo, $found_id)
 {
+    // No Gemini key saved by the admin: skip AI matching
+    $api_key = get_setting($pdo, 'gemini_api_key');
+
+    if (empty($api_key)) {
+        return;
+    }
+
     $found_stmt = $pdo->prepare("
         SELECT * 
         FROM found_items 
@@ -287,7 +300,7 @@ function aiMatchNewFoundItem($pdo, $found_id)
     foreach ($lost_items as $lost_item) {
         $lost_image = getPrimaryItemImage($pdo, 'Lost', $lost_item['lost_id']);
 
-        $result = geminiCompareItems($lost_item, $found_item, $lost_image, $found_image);
+        $result = geminiCompareItems($api_key, $lost_item, $found_item, $lost_image, $found_image);
 
         if (!$result) {
             continue;

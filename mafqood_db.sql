@@ -287,6 +287,18 @@ INSERT INTO `users` (`user_id`, `full_name`, `email`, `phone`, `password`, `gend
 (14, 'ali ahmed', 'ali@gmail.com', '+966508197777', '$2y$10$iehBILODKEkvIcAcYVmNMOc4ci8Gj2xuJ4R4rKAspCSOU4MyDVmPe', 'Male', 'Bisha', 19.9928500, 42.5995818, 'User', '2026-05-03 02:57:28');
 
 --
+-- Table structure for table `settings`
+--
+
+CREATE TABLE `settings` (
+  `setting_key` varchar(100) NOT NULL,
+  `setting_value` text DEFAULT NULL,
+  `updated_at` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Indexes for dumped tables
 --
 
@@ -344,6 +356,12 @@ ALTER TABLE `notifications`
   ADD PRIMARY KEY (`notification_id`),
   ADD KEY `user_id` (`user_id`),
   ADD KEY `related_match_id` (`related_match_id`);
+
+--
+-- Indexes for table `settings`
+--
+ALTER TABLE `settings`
+  ADD PRIMARY KEY (`setting_key`);
 
 --
 -- Indexes for table `users`

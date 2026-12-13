@@ -20,7 +20,15 @@ if (empty($_FILES['images']['name'][0])) {
     exit;
 }
 
-$api_key = GEMINI_API_KEY;
+$api_key = get_setting($pdo, 'gemini_api_key');
+
+if (empty($api_key)) {
+    echo json_encode([
+        "success" => false,
+        "message" => "AI is not set up yet. The admin needs to add a Gemini API key in Settings."
+    ]);
+    exit;
+}
 
 $categories_stmt = $pdo->query("SELECT category_id, category_name FROM categories ORDER BY category_name ASC");
 $categories = $categories_stmt->fetchAll(PDO::FETCH_ASSOC);

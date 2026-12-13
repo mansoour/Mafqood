@@ -45,6 +45,10 @@ function sidebarActive($page)
             <i class="bi bi-card-checklist"></i> Matched Item
         </a>
 
+        <a href="<?= $base_path; ?>admin/settings.php" class="mf-sidebar-link <?= sidebarActive('settings.php'); ?>">
+            <i class="bi bi-gear"></i> Settings
+        </a>
+
     <?php else: ?>
 
         <a href="<?= $base_path; ?>users/dashboard.php" class="mf-sidebar-link <?= sidebarActive('dashboard.php'); ?>">

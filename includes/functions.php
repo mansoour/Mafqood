@@ -42,3 +42,47 @@ function is_real_image($tmp_path)
 
     return in_array($info['mime'], ['image/jpeg', 'image/png', 'image/webp']);
 }
+
+/**
+ * Settings (stored in the `settings` table as key / value pairs).
+ * Used for things the admin can change from the dashboard,
+ * like the Gemini API key.
+ */
+function get_setting($pdo, $key)
+{
+    $stmt = $pdo->prepare("SELECT setting_value FROM settings WHERE setting_key = ? LIMIT 1");
+    $stmt->execute([$key]);
+    $value = $stmt->fetchColumn();
+
+    return $value === false ? null : $value;
+}
+
+function save_setting($pdo, $key, $value)
+{
+    $stmt = $pdo->prepare("
+        INSERT INTO settings (setting_key, setting_value)
+        VALUES (?, ?)
+        ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)
+    ");
+    $stmt->execute([$key, $value]);
+}
+
+function delete_setting($pdo, $key)
+{
+    $stmt = $pdo->prepare("DELETE FROM settings WHERE setting_key = ?");
+    $stmt->execute([$key]);
+}
+
+/**
+ * Show only the end of a secret, e.g. "************************hC4"
+ */
+function mask_secret($value)
+{
+    $value = (string) $value;
+
+    if (strlen($value) <= 6) {
+        return str_repeat('*', strlen($value));
+    }
+
+    return str_repeat('*', strlen($value) - 4) . substr($value, -4);
+}
