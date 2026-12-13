@@ -127,7 +127,7 @@ include "../includes/header.php";
                                                     <i class="bi bi-pencil"></i>
                                                 </a>
 
-                                                <a href="delete-user.php?id=<?= $user['user_id']; ?>" 
+                                                <a href="delete-user.php?id=<?= $user['user_id']; ?>&token=<?= csrf_token(); ?>" 
                                                    class="mf-action-btn delete"
                                                    onclick="return confirm('Are you sure you want to delete this user?')">
                                                     <i class="bi bi-trash"></i>

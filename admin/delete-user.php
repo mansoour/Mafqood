@@ -8,6 +8,13 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'Admin') {
     exit;
 }
 
+// Refuse the action if the link did not come from our own page
+if (!check_csrf_token($_GET['token'] ?? '')) {
+    $_SESSION['error'] = "Invalid request. Please try again.";
+    header("Location: users.php");
+    exit;
+}
+
 $user_id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
 
 if ($user_id <= 0) {

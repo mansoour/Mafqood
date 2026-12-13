@@ -82,7 +82,7 @@ include "../includes/header.php";
                                                 <i class="bi bi-pencil-fill"></i>
                                             </a>
 
-                                            <a href="delete-category.php?id=<?= $category['category_id']; ?>" 
+                                            <a href="delete-category.php?id=<?= $category['category_id']; ?>&token=<?= csrf_token(); ?>" 
                                                class="mf-action-btn delete"
                                                onclick="return confirm('Are you sure you want to delete this category?');">
                                                 <i class="bi bi-trash-fill"></i>

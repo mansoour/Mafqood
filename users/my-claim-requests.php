@@ -342,13 +342,13 @@ include "../includes/header.php";
                                             <div class="mf-card-footer-actions mt-4 pt-3">
                                                 <?php if ($claim['claim_status'] === 'Pending'): ?>
                                                     <div class="d-flex justify-content-end gap-2">
-                                                        <a href="update-claim-request.php?id=<?= (int)$claim['claim_id']; ?>&status=Approved"
+                                                        <a href="update-claim-request.php?id=<?= (int)$claim['claim_id']; ?>&status=Approved&token=<?= csrf_token(); ?>"
                                                            class="mf-btn-primary btn-sm"
                                                            onclick="return confirm('Approve this claim request?');">
                                                             Approve
                                                         </a>
 
-                                                        <a href="update-claim-request.php?id=<?= (int)$claim['claim_id']; ?>&status=Rejected"
+                                                        <a href="update-claim-request.php?id=<?= (int)$claim['claim_id']; ?>&status=Rejected&token=<?= csrf_token(); ?>"
                                                            class="mf-btn-danger-soft btn-sm"
                                                            onclick="return confirm('Reject this claim request?');">
                                                             Reject

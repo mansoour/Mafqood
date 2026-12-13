@@ -75,7 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $ext = strtolower(pathinfo($name, PATHINFO_EXTENSION));
                     $allowed = ['jpg', 'jpeg', 'png', 'webp'];
 
-                    if (!in_array($ext, $allowed)) {
+                    if (!in_array($ext, $allowed) || !is_real_image($_FILES['images']['tmp_name'][$index])) {
                         continue;
                     }
 
@@ -288,7 +288,7 @@ function setLatLng(location) {
 }
 </script>
 
-<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD2kEjjEH7VC-SB8sEkCnYZg9wCBkjKQcs&callback=initMap" async defer></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=<?= GOOGLE_MAPS_API_KEY; ?>&callback=initMap" async defer></script>
 
 
 <?php include "../includes/footer.php"; ?>

@@ -10,6 +10,16 @@ if (!isset($_SESSION['user_id'])) {
     exit;
 }
 
+header("Content-Type: application/json");
+
+if (!check_csrf_token($_POST['token'] ?? '')) {
+    echo json_encode([
+        "success" => false,
+        "message" => "Invalid request"
+    ]);
+    exit;
+}
+
 $user_id = (int) $_SESSION['user_id'];
 
 try {

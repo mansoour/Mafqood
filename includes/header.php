@@ -128,7 +128,7 @@ function activePage($page)
                             <i class="bi bi-bell fs-5 text-mf-primary"></i>
 
                             <?php if ($unread_count > 0): ?>
-                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger notification-badge">
                                     <?= $unread_count; ?>
                                 </span>
                             <?php endif; ?>
@@ -209,7 +209,10 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!markBtn) return;
 
     markBtn.addEventListener('click', function () {
-        fetch('<?= $base_path; ?>mark-notifications-read.php')
+        fetch('<?= $base_path; ?>mark-notifications-read.php', {
+            method: 'POST',
+            body: new URLSearchParams({ token: '<?= $is_logged_in ? csrf_token() : ''; ?>' })
+        })
             .then(response => response.json())
             .then(data => {
                 if (data.success) {

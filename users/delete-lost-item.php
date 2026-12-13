@@ -8,6 +8,13 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'User') {
     exit;
 }
 
+// Refuse the action if the link did not come from our own page
+if (!check_csrf_token($_GET['token'] ?? '')) {
+    $_SESSION['error'] = "Invalid request. Please try again.";
+    header("Location: my-lost-items.php");
+    exit;
+}
+
 $user_id = (int) $_SESSION['user_id'];
 $lost_id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
 

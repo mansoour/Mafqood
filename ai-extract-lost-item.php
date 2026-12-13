@@ -20,7 +20,6 @@ if (empty($_FILES['images']['name'][0])) {
     exit;
 }
 
-require_once __DIR__ . "/config/gemini.php";
 $api_key = GEMINI_API_KEY;
 
 $categories_stmt = $pdo->query("SELECT category_id, category_name FROM categories ORDER BY category_name ASC");
@@ -69,7 +68,7 @@ foreach ($_FILES['images']['tmp_name'] as $index => $tmp_name) {
     $name = $_FILES['images']['name'][$index];
     $ext = strtolower(pathinfo($name, PATHINFO_EXTENSION));
 
-    if (!in_array($ext, $allowed)) {
+    if (!in_array($ext, $allowed) || !is_real_image($tmp_name)) {
         continue;
     }
 

@@ -34,7 +34,6 @@ function imageToGeminiPart($image_path)
 
 function geminiCompareItems($lost_item, $found_item, $lost_image, $found_image)
 {
-    require_once __DIR__ . "/config/gemini.php";
     $api_key = GEMINI_API_KEY;
 
     $prompt = "

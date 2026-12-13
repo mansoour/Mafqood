@@ -37,10 +37,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             $ext = strtolower(pathinfo($_FILES['category_image']['name'], PATHINFO_EXTENSION));
-            $allowed = ['jpg', 'jpeg', 'png', 'webp', 'svg'];
+            $allowed = ['jpg', 'jpeg', 'png', 'webp'];
 
-            if (!in_array($ext, $allowed)) {
-                $_SESSION['error'] = "Invalid image type.";
+            if (!in_array($ext, $allowed) || !is_real_image($_FILES['category_image']['tmp_name'])) {
+                $_SESSION['error'] = "Invalid image. Please upload a JPG, PNG or WebP picture.";
                 header("Location: edit-category.php?id=" . $category_id);
                 exit;
             }

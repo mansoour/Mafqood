@@ -99,7 +99,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $ext = strtolower(pathinfo($name, PATHINFO_EXTENSION));
                 $allowed = ['jpg', 'jpeg', 'png', 'webp'];
 
-                if (!in_array($ext, $allowed)) {
+                if (!in_array($ext, $allowed) || !is_real_image($_FILES['images']['tmp_name'][$index])) {
                     continue;
                 }
 

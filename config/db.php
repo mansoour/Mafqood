@@ -19,4 +19,7 @@ try {
 } catch (PDOException $e) {
     die("Database Connection Failed: " . $e->getMessage());
 }
+// API keys and shared helper functions
+require_once __DIR__ . '/keys.php';
+require_once __DIR__ . '/../includes/functions.php';
 ?>

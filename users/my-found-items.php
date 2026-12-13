@@ -120,7 +120,7 @@ include "../includes/header.php";
                                 Edit
                             </a>
 
-                            <a href="delete-found-item.php?id=<?= $item['found_id']; ?>" 
+                            <a href="delete-found-item.php?id=<?= $item['found_id']; ?>&token=<?= csrf_token(); ?>" 
                                class="mf-btn-danger-soft w-50 text-center"
                                onclick="return confirm('Are you sure you want to delete this found item?');">
                                 Delete

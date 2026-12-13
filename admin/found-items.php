@@ -133,7 +133,7 @@ include "../includes/header.php";
                                                     <i class="bi bi-pencil"></i>
                                                 </a>
 
-                                                <a href="delete-found-item.php?id=<?= $item['found_id']; ?>" 
+                                                <a href="delete-found-item.php?id=<?= $item['found_id']; ?>&token=<?= csrf_token(); ?>" 
                                                    class="mf-action-btn delete"
                                                    onclick="return confirm('Are you sure you want to delete this found item?');">
                                                     <i class="bi bi-trash"></i>

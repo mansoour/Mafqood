@@ -200,6 +200,6 @@ function setLatLng(location) {
 }
 </script>
 
-<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD2kEjjEH7VC-SB8sEkCnYZg9wCBkjKQcs&callback=initMap" async defer></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=<?= GOOGLE_MAPS_API_KEY; ?>&callback=initMap" async defer></script>
 
 <?php include "../includes/footer.php"; ?>

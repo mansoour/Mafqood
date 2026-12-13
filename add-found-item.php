@@ -63,7 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $ext = strtolower(pathinfo($name, PATHINFO_EXTENSION));
                 $allowed = ['jpg', 'jpeg', 'png', 'webp'];
 
-                if (!in_array($ext, $allowed)) continue;
+                if (!in_array($ext, $allowed) || !is_real_image($_FILES['images']['tmp_name'][$index])) continue;
 
                 $new_name = "found_" . time() . "_" . rand(1000, 9999) . "." . $ext;
                 $target = $upload_dir . $new_name;
@@ -395,7 +395,7 @@ function updateFoundLocation(latLng) {
 </script>
 
 <script async defer
-src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD2kEjjEH7VC-SB8sEkCnYZg9wCBkjKQcs&callback=initFoundItemMap">
+src="https://maps.googleapis.com/maps/api/js?key=<?= GOOGLE_MAPS_API_KEY; ?>&callback=initFoundItemMap">
 </script>
 
 <?php include "includes/footer.php"; ?>
