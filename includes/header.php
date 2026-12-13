@@ -159,12 +159,12 @@ function activePage($page)
                             <?php if (!empty($notifications)): ?>
                                 <?php foreach ($notifications as $note): ?>
                                     <?php
-                                    $note_link = $base_path . 'users/my-claim-requests.php';
+                                    // Admins have their own pages; users/ pages only allow normal users
+                                    $note_folder = $user_role === 'Admin' ? 'admin/' : 'users/';
+                                    $note_link = $base_path . $note_folder . ($user_role === 'Admin' ? 'claim-requests.php' : 'my-claim-requests.php');
 
-                                    if (!empty($note['found_id'])) {
-                                        $note_link = $base_path . 'users/my-matched-items.php';
-                                    } elseif (!empty($note['lost_id'])) {
-                                        $note_link = $base_path . 'users/my-matched-items.php';
+                                    if (!empty($note['found_id']) || !empty($note['lost_id'])) {
+                                        $note_link = $base_path . $note_folder . ($user_role === 'Admin' ? 'matched-items.php' : 'my-matched-items.php');
                                     }
                                     ?>
 

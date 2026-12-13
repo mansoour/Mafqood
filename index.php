@@ -52,7 +52,7 @@ $hero_item = $hero_stmt->fetch(PDO::FETCH_ASSOC);
 
 $hero_image = !empty($hero_item['image_path'])
     ? $hero_item['image_path']
-    : "assets/images/hero-wallet.jpg";
+    : "assets/images/missing.png";
 
 $hero_type = $hero_item['item_type'] ?? 'lost';
 $hero_name = $hero_item['item_name'] ?? 'Lost Item';
@@ -263,7 +263,7 @@ $latest_found_items = $found_stmt->fetchAll();
                                     <?= date('F d, Y', strtotime($item['found_date'])); ?>
                                 </div>
 
-                                <a href="found-item-details.php?id=<?= $item['found_id']; ?>" class="mf-card-btn">
+                                <a href="item-details.php?type=found&id=<?= $item['found_id']; ?>" class="mf-card-btn">
                                     Claim Item
                                 </a>
                             </div>
@@ -359,7 +359,7 @@ $latest_lost_items = $lost_stmt->fetchAll();
                                     <?= date('F d, Y', strtotime($item['lost_date'])); ?>
                                 </div>
 
-                                <a href="lost-item-details.php?id=<?= $item['lost_id']; ?>" class="mf-card-btn">
+                                <a href="item-details.php?type=lost&id=<?= $item['lost_id']; ?>" class="mf-card-btn">
                                     I Found This
                                 </a>
                             </div>

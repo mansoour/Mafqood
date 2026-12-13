@@ -2,8 +2,8 @@
 session_start();
 require_once "../config/db.php";
 
-if (!isset($_SESSION['user_id'])) {
-    $_SESSION['error'] = "You need to login first.";
+if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'Admin') {
+    $_SESSION['error'] = "You need to login as admin.";
     header("Location: ../login.php");
     exit;
 }

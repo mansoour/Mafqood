@@ -237,7 +237,7 @@ $latest_items = $latest_stmt->fetchAll(PDO::FETCH_ASSOC);
                             <?php if (!empty($latest_items)): ?>
                                 <?php foreach ($latest_items as $item): ?>
                                     <?php
-                                    $image = !empty($item['image_path']) ? "../" . $item['image_path'] : "../assets/images/no-image.png";
+                                    $image = !empty($item['image_path']) ? "../" . $item['image_path'] : "../assets/images/missing.png";
                                     $badge_class = $item['item_type'] === 'lost' ? 'mf-badge-lost' : 'mf-badge-found';
                                     $details_link = "item-details.php?type=" . $item['item_type'] . "&id=" . $item['item_id'];
                                     ?>
@@ -278,7 +278,7 @@ $latest_items = $latest_stmt->fetchAll(PDO::FETCH_ASSOC);
                                                         <?= htmlspecialchars($item['city']); ?>
                                                     </span>
 
-                                                    <a href="<?= $details_link; ?>" class="mf-btn-primary btn-sm">
+                                                    <a href="../<?= htmlspecialchars($details_link); ?>" class="mf-btn-primary btn-sm">
                                                         View Details
                                                     </a>
                                                 </div>
